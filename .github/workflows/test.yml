@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - master
+      - windows-arm64-ci
   pull_request:
     branches:
       - master
