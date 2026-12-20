@@ -35,6 +35,21 @@ jobs:
           go-version: "^1.26.6"
           cache: false
 
+      # cgo on windows/arm64 needs an ARM64 C compiler. The image's gcc targets x64.
+      - name: Install llvm-mingw (Windows ARM64 cgo toolchain)
+        if: matrix.os == 'windows-11-arm'
+        shell: pwsh
+        run: |
+          $rel = Invoke-RestMethod https://api.github.com/repos/mstorsjo/llvm-mingw/releases/latest
+          $asset = $rel.assets | Where-Object { $_.name -like '*-ucrt-aarch64.zip' } | Select-Object -First 1
+          Invoke-WebRequest $asset.browser_download_url -OutFile "$env:RUNNER_TEMP\llvm-mingw.zip"
+          Expand-Archive "$env:RUNNER_TEMP\llvm-mingw.zip" -DestinationPath C:\llvm-mingw
+          $bin = (Get-ChildItem C:\llvm-mingw -Directory | Select-Object -First 1).FullName + "\bin"
+          Add-Content $env:GITHUB_PATH $bin
+          Add-Content $env:GITHUB_ENV "CC=aarch64-w64-mingw32-clang"
+          Add-Content $env:GITHUB_ENV "CXX=aarch64-w64-mingw32-clang++"
+          Add-Content $env:GITHUB_ENV "CGO_ENABLED=1"
+
       - name: Generate Swagger docs
         run: |
           go install github.com/swaggo/swag/cmd/swag@v1.16.6

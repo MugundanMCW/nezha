@@ -8,7 +8,7 @@ import (
 )
 
 var matrixRunnerPattern = regexp.MustCompile(`^\$\{\{\s*matrix\.([A-Za-z0-9_-]+)\s*\}\}$`)
-var githubHostedRunnerPattern = regexp.MustCompile(`^(?:ubuntu|windows|macos)(?:-[A-Za-z0-9.]+)?$`)
+var githubHostedRunnerPattern = regexp.MustCompile(`^(?:ubuntu|windows|macos)(?:-[A-Za-z0-9.]+)*$`)
 
 func (c *checker) checkRunner(jobPath string, job *yaml.Node) {
 	runner, exists := mappingValue(job, "runs-on")

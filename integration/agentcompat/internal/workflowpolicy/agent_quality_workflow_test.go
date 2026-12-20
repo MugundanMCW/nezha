@@ -72,7 +72,7 @@ func TestPolicy_AgentQualityWorkflow(t *testing.T) {
 		require.Empty(t, trigger.Paths)
 		require.Empty(t, trigger.PathsIgnore)
 	}
-	require.ElementsMatch(t, []string{"ubuntu-latest", "windows-latest", "macos-latest"}, ordinaryJob.Strategy.Matrix.OperatingSystems)
+	require.ElementsMatch(t, []string{"ubuntu-latest", "windows-latest", "windows-11-arm", "macos-latest"}, ordinaryJob.Strategy.Matrix.OperatingSystems)
 	requireWorkflowCommands(t, ordinaryJob.Steps, "go test -mod=readonly -count=1 ./...")
 	require.Equal(t, "ubuntu-24.04", qualityJob.Runner)
 	requireWorkflowCommands(t, qualityJob.Steps,
